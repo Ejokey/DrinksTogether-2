@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Напитки Вместе — крупнейшая пивоваренная компания России</title>
+<meta name="description" content="«Напитки Вместе» — крупнейшая пивоваренная компания и один из ведущих игроков индустрии безалкогольных напитков в России. 11 заводов, более 60 брендов.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2216%22 fill=%22%23AB2735%22/><text x=%2250%22 y=%2270%22 font-size=%2254%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Arial%22 font-weight=%22bold%22>НВ</text></svg>">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<!-- ===================== AGE GATE 18+ ===================== -->
+<div class="age-gate" id="age-gate" role="dialog" aria-modal="true" aria-label="Подтверждение возраста">
+  <div id="ag-bars" data-wavebars="#FFECCE" style="position:absolute;inset:auto 0 0 0;"></div>
+  <div class="age-gate__box">
+    <a class="logo" href="index.html" aria-label="Напитки Вместе">
+      <svg viewBox="0 0 190 116" role="img" aria-label="Логотип Напитки Вместе"><path d="M4 16 Q28 6 52 11 T100 9 T148 12 T186 10 L186 100 Q162 110 138 105 T90 107 T42 104 T4 106 Z" fill="#FFECCE"/><text x="95" y="52" text-anchor="middle" font-family="'Bebas Neue Cyr',sans-serif" font-size="34" fill="#AB2735">НАПИТКИ</text><text x="95" y="90" text-anchor="middle" font-family="'Bebas Neue Cyr',sans-serif" font-size="34" fill="#AB2735">ВМЕСТЕ</text></svg>
+    </a>
+    <h2>Вам уже исполнилось 18&nbsp;лет?</h2>
+    <p>Сайт содержит информацию о продукции, не предназначенной для лиц младше 18&nbsp;лет.</p>
+    <div class="age-gate__actions">
+      <button class="btn btn--red" id="age-yes" style="background:#FFECCE;color:#4C061A;">Да, мне есть 18</button>
+      <button class="btn btn--ghost" id="age-no">Нет</button>
+    </div>
+    <p class="age-gate__small">Мы выступаем за ответственное потребление. Чрезмерное употребление алкоголя вредит вашему здоровью.</p>
+  </div>
+</div>
+
+<!-- ===================== HEADER ===================== -->
+<header class="header">
+  <div class="header__inner">
+    <a class="logo" href="index.html" aria-label="Напитки Вместе — на главную">
+      <svg viewBox="0 0 190 116" role="img" aria-label="Логотип Напитки Вместе"><path d="M4 16 Q28 6 52 11 T100 9 T148 12 T186 10 L186 100 Q162 110 138 105 T90 107 T42 104 T4 106 Z" fill="#AB2735"/><text x="95" y="52" text-anchor="middle" font-family="'Bebas Neue Cyr',sans-serif" font-size="34" fill="#FFFFFF">НАПИТКИ</text><text x="95" y="90" text-anchor="middle" font-family="'Bebas Neue Cyr',sans-serif" font-size="34" fill="#FFFFFF">ВМЕСТЕ</text></svg>
+    </a>
+    <nav class="nav" aria-label="Основное меню">
+      <ul>
+        <li><a href="about.html" data-i18n="nav.about">О нас</a></li>
+        <li><a href="brands.html" data-i18n="nav.brands">Бренды</a></li>
+        <li><a href="brewing.html" data-i18n="nav.brewing">Пивоварение</a></li>
+        <li><a href="#" data-i18n="nav.sustain">Устойчивый бизнес</a></li>
+        <li><a href="career.html" data-i18n="nav.career">Карьера ВМЕСТЕ</a></li>
+        <li><a href="#" data-i18n="nav.press">Пресс-офис</a></li>
+        <li><a href="#footer" data-i18n="nav.contacts">Контакты</a></li>
+      </ul>
+    </nav>
+    <div class="header__tools">
+      <button class="tool-btn" id="search-open" aria-label="Поиск по сайту">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+      </button>
+      <div class="lang-switch" role="group" aria-label="Выбор языка">
+        <button data-lang="ru" class="is-active">RU</button>
+        <button data-lang="en">EN</button>
+      </div>
+      <button class="burger" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="search-overlay" id="search-overlay">
+  <button class="search-close" aria-label="Закрыть поиск">&times;</button>
+  <form role="search" onsubmit="return false;">
+    <input type="search" placeholder="Что ищем?" aria-label="Поиск по сайту">
+  </form>
+</div>
+
+<main>
+  <!-- ===================== HERO: полноэкранное листание (референс CMWP) ===================== -->
+  <section class="hero-deck" aria-label="Главные темы">
+    <span class="media-note">Заглушка: здесь — фоновое видео / 3D-рендер</span>
+
+    <article class="hero-slide is-active">
+      <div class="hero-slide__media"><img src="assets/img/photos/brewery-3.jpg" alt="Варочный цех пивоваренного завода «Напитки Вместе»"></div>
+      <div class="hero-slide__content">
+        <span class="hero-slide__kicker">Миссия компании</span>
+        <h1 class="h-xl h-mission" data-i18n="hero.mission">Мечтаем о&nbsp;большем, наполняя будущее радостными моментами ВМЕСТЕ</h1>
+        <p class="hero-slide__text">«Напитки Вместе» — крупнейшая пивоваренная компания и один из ведущих игроков индустрии безалкогольных напитков в России.</p>
+        <div class="hero-slide__cta">
+          <a class="btn btn--red" href="about.html" data-i18n="hero.cta">О компании</a>
+          <a class="btn btn--ghost" href="brands.html" data-i18n="hero.cta2">Наши бренды</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="hero-slide">
+      <div class="hero-slide__media"><img src="assets/img/photos/line-natakhtari.jpg" alt="Линия розлива лимонада «Натахтари»"></div>
+      <div class="hero-slide__content">
+        <span class="hero-slide__kicker">Портфель брендов</span>
+        <h2 class="h-xl h-mission">Более 60&nbsp;брендов для радостных моментов</h2>
+        <p class="hero-slide__text">Пиво, сидры, лимонады, энергетики и холодные чаи — от Velkopopovický Kozel и Efes Pilsener до «Натахтари», Volt Energy и Zeno.</p>
+        <div class="hero-slide__cta"><a class="btn btn--red" href="brands.html">Весь портфель</a></div>
+      </div>
+    </article>
+
+    <article class="hero-slide">
+      <div class="hero-slide__media"><img src="assets/img/photos/team-walk.jpg" alt="Команда сотрудников на производстве"></div>
+      <div class="hero-slide__content">
+        <span class="hero-slide__kicker">Карьера ВМЕСТЕ</span>
+        <h2 class="h-xl h-mission">Работайте в&nbsp;команде лидера отрасли</h2>
+        <p class="hero-slide__text">Наша главная сила — наши люди. Стажировки, лидерские программы и карьера на 11 заводах по всей России.</p>
+        <div class="hero-slide__cta"><a class="btn btn--red" href="career.html">Присоединиться</a></div>
+      </div>
+    </article>
+
+    <div class="hero-pag" role="tablist" aria-label="Слайды">
+      <button class="is-active" aria-label="Слайд 1"></button>
+      <button aria-label="Слайд 2"></button>
+      <button aria-label="Слайд 3"></button>
+    </div>
+    <div class="hero-progress" aria-hidden="true"></div>
+    <div class="hero-scroll-hint">листайте</div>
+  </section>
+
+  <!-- ===================== БРЕНДЫ: карусель ===================== -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">Портфель</span>
+          <h2 class="h-lg" data-i18n="home.brands">Наши бренды</h2>
+        </div>
+        <div class="strip-nav">
+          <button id="strip-prev" aria-label="Назад">←</button>
+          <button id="strip-next" aria-label="Вперёд">→</button>
+        </div>
+      </div>
+      <div class="brand-strip reveal">
+        <div class="brand-strip__track">
+          <a class="brand-card" href="brands.html"><img src="assets/img/brands/kozel.png" alt="Velkopopovický Kozel"><div class="brand-card__name">Velkopopovický Kozel</div><div class="brand-card__cat">Пивной бренд</div></a>
+          <a class="brand-card" href="brands.html"><img src="assets/img/brands/efes.png" alt="Efes Pilsener"><div class="brand-card__name">Efes Pilsener</div><div class="brand-card__cat">Пивной бренд</div></a>
+          <a class="brand-card brand-card--fresh" href="brands.html"><img src="assets/img/brands/natakhtari.png" alt="Лимонад Натахтари"><div class="brand-card__name">Натахтари</div><div class="brand-card__cat">Лимонад</div></a>
+          <a class="brand-card" href="brands.html"><img src="assets/img/brands/essa.png" alt="Essa"><div class="brand-card__name">Essa</div><div class="brand-card__cat">Пивной бренд</div></a>
+          <a class="brand-card brand-card--fresh" href="brands.html"><img src="assets/img/brands/volt.png" alt="Volt Energy"><div class="brand-card__name">Volt Energy</div><div class="brand-card__cat">Энергетик</div></a>
+          <a class="brand-card" href="brands.html"><img src="assets/img/brands/stary-melnik.png" alt="Старый Мельник из Бочонка"><div class="brand-card__name">Старый Мельник из&nbsp;Бочонка</div><div class="brand-card__cat">Пивной бренд</div></a>
+          <a class="brand-card brand-card--fresh" href="brands.html"><img src="assets/img/brands/zeno.png" alt="Холодный чай Zeno"><div class="brand-card__name">Zeno</div><div class="brand-card__cat">Холодный чай</div></a>
+          <a class="brand-card" href="brands.html"><img src="assets/img/brands/redfinch.png" alt="Red Finch"><div class="brand-card__name">Red Finch</div><div class="brand-card__cat">Пивной бренд</div></a>
+          <a class="brand-card brand-card--fresh" href="brands.html"><img src="assets/img/brands/bonseason.png" alt="Сидр Bon Season"><div class="brand-card__name">Bon Season</div><div class="brand-card__cat">Сидр</div></a>
+          <a class="brand-card" href="brands.html"><img src="assets/img/brands/bely-medved.png" alt="Белый Медведь"><div class="brand-card__name">Белый Медведь</div><div class="brand-card__cat">Пивной бренд</div></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ЦИФРЫ ===================== -->
+  <section class="stats section">
+    <div data-wavebars="#FECFA5" id="stats-bars"></div>
+    <div class="container">
+      <span class="eyebrow" style="color:#FECFA5;" data-i18n="home.numbers">Компания в цифрах</span>
+      <div class="stats__grid reveal-stagger">
+        <div class="stat"><div class="stat__num" data-count="11">0<span></span></div><div class="stat__label">заводов от Владивостока до Калуги</div></div>
+        <div class="stat"><div class="stat__num" data-count="60">0<span>+</span></div><div class="stat__label">брендов пива и безалкогольных напитков</div></div>
+        <div class="stat"><div class="stat__num" data-count="25">0<span>+</span></div><div class="stat__label">лет создаём продукты высочайшего качества</div></div>
+        <div class="stat"><div class="stat__num" data-count="3">0<span></span></div><div class="stat__label">солодовенных комплекса — Казань, Омск, Саранск</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== КАРЬЕРА: превью ===================== -->
+  <section class="section">
+    <div class="container">
+      <div class="career-preview reveal">
+        <img class="bg" src="assets/img/photos/worker-flask.jpg" alt="Сотрудница лаборатории контроля качества">
+        <div class="career-preview__content">
+          <span class="eyebrow" style="color:#FECFA5;">HR-бренд</span>
+          <h2 class="h-lg" data-i18n="home.career">Карьера ВМЕСТЕ</h2>
+          <p style="margin-top:16px;color:rgba(255,236,206,.85);" data-i18n="home.career.text">Мы выбираем, развиваем и высоко ценим людей, которые могут стать лучше нас. Присоединяйтесь к команде крупнейшей пивоваренной компании России.</p>
+          <div style="margin-top:28px;"><a class="btn btn--red" href="career.html" data-i18n="home.career.cta">В команду</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer" id="footer">
+  <div data-wavebars="#AB2735" data-top id="footer-bars"></div>
+  <div class="container footer__inner">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="logo" href="index.html" aria-label="Напитки Вместе">
+          <svg viewBox="0 0 190 116" role="img" aria-label="Логотип Напитки Вместе"><path d="M4 16 Q28 6 52 11 T100 9 T148 12 T186 10 L186 100 Q162 110 138 105 T90 107 T42 104 T4 106 Z" fill="#AB2735"/><text x="95" y="52" text-anchor="middle" font-family="'Bebas Neue Cyr',sans-serif" font-size="34" fill="#FFFFFF">НАПИТКИ</text><text x="95" y="90" text-anchor="middle" font-family="'Bebas Neue Cyr',sans-serif" font-size="34" fill="#FFFFFF">ВМЕСТЕ</text></svg>
+        </a>
+        <p>АО «АБ ИнБев Эфес». Мечтаем о большем, наполняя будущее радостными моментами вместе.</p>
+        <div class="socials">
+          <a href="#" aria-label="ВКонтакте"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M13.16 18.66c-5.6 0-9.28-3.9-9.43-10.32h2.85c.1 4.73 2.24 6.74 3.9 7.15V8.34h2.72v4.09c1.6-.18 3.3-2.04 3.87-4.1h2.68a7.9 7.9 0 0 1-3.61 5.16 8.2 8.2 0 0 1 4.24 5.17h-2.95a5.13 5.13 0 0 0-3.55-3.7v3.7h-.72z"/></svg></a>
+          <a href="#" aria-label="Telegram"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m20.7 4.1-17 6.5c-.9.35-.87.86-.14 1.08l4.35 1.36 1.66 5.1c.2.56.1.78.7.78.45 0 .65-.2.9-.45l2.17-2.1 4.5 3.32c.83.46 1.42.22 1.63-.77l2.95-13.9c.3-1.21-.46-1.76-1.72-.92z"/></svg></a>
+          <a href="#" aria-label="Одноклассники"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 11.2a4.6 4.6 0 1 1 0-9.2 4.6 4.6 0 0 1 0 9.2zm0-6.5a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8zm4.95 8.05c.5.5.5 1.3 0 1.8-.9.9-2.03 1.5-3.25 1.8l3.1 3.1c.5.5.5 1.3 0 1.85-.5.5-1.35.5-1.85 0L12 18.35 9.05 21.3c-.5.5-1.34.5-1.85 0-.5-.55-.5-1.35 0-1.85l3.1-3.1a7.4 7.4 0 0 1-3.25-1.8 1.3 1.3 0 0 1 0-1.8c.5-.55 1.3-.55 1.8 0A4.6 4.6 0 0 0 12 14.1c1.25 0 2.4-.5 3.15-1.35.5-.55 1.3-.55 1.8 0z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Компания</h4>
+        <ul>
+          <li><a href="about.html">Кто мы</a></li>
+          <li><a href="about.html#geo">Наши заводы</a></li>
+          <li><a href="brewing.html">Основы пивоварения</a></li>
+          <li><a href="#">Устойчивый бизнес</a></li>
+          <li><a href="career.html">Карьера ВМЕСТЕ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Партнёрам</h4>
+        <ul>
+          <li><a href="#">HoReCa</a></li>
+          <li><a href="#">Торговое оборудование</a></li>
+          <li><a href="#">Акционерам</a></li>
+          <li><a href="#">Раскрытие информации</a></li>
+          <li><a href="#">Поиск контрагентов</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="footer.subscribe">Подписка на пресс-релизы</h4>
+        <p style="font-size:14px;">Новости компании — первыми на вашу почту.</p>
+        <form class="subscribe" onsubmit="return false;">
+          <input type="email" placeholder="E-mail" aria-label="Электронная почта">
+          <button type="submit">ОК</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 АО «АБ ИнБев Эфес» · «Напитки Вместе». Все права защищены.</span>
+      <span class="footer__warn">Чрезмерное употребление алкоголя вредит вашему здоровью. 18+</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== COOKIE ===================== -->
+<div class="cookie-bar" id="cookie-bar" role="region" aria-label="Согласие на использование cookie">
+  <p>Мы используем файлы cookie, чтобы сайт был удобнее. Оставаясь на сайте, вы соглашаетесь с <a href="#">политикой обработки данных</a>.</p>
+  <button class="btn btn--dark" id="cookie-accept">Принять</button>
+</div>
+
+<!-- ===================== AI-АССИСТЕНТ ===================== -->
+<button class="ai-fab" id="ai-fab" aria-label="Открыть AI-ассистента" aria-expanded="false">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3a7 7 0 0 1 7 7v1a7 7 0 0 1-7 7H8l-4 3v-5.5A7 7 0 0 1 5 10a7 7 0 0 1 7-7z"/><circle cx="9" cy="11" r="1" fill="currentColor" stroke="none"/><circle cx="12.5" cy="11" r="1" fill="currentColor" stroke="none"/><circle cx="16" cy="11" r="1" fill="currentColor" stroke="none"/></svg>
+</button>
+<div class="ai-chat" id="ai-chat" role="dialog" aria-label="AI-ассистент">
+  <div class="ai-chat__head">
+    <span class="dot" aria-hidden="true"></span>
+    <div><strong>Ассистент ВМЕСТЕ</strong><small>онлайн · демо-версия</small></div>
+    <button class="ai-chat__close" aria-label="Закрыть чат">&times;</button>
+  </div>
+  <div class="ai-chat__log" aria-live="polite"></div>
+  <div class="ai-quick">
+    <button>Ищу вакансии</button>
+    <button>Расскажи о брендах</button>
+    <button>Где ваши заводы?</button>
+  </div>
+  <form class="ai-chat__input">
+    <input type="text" placeholder="Напишите сообщение…" aria-label="Сообщение ассистенту">
+    <button type="submit" aria-label="Отправить"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 20v-6l8-2-8-2V4l19 8z"/></svg></button>
+  </form>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
