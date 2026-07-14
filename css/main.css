@@ -274,9 +274,11 @@ h1, h2, h3, .display {
    ============================================================ */
 
 /* Появление при скролле */
-.reveal { opacity: 0; transform: translateY(36px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+/* контент виден по умолчанию; скрываем только при активном JS (.js) —
+   иначе без JS / в headless-рендере блоки не «пропадают» */
+.js .reveal { opacity: 0; transform: translateY(36px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
 .reveal.is-visible { opacity: 1; transform: none; }
-.reveal-stagger > * { opacity: 0; transform: translateY(30px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+.js .reveal-stagger > * { opacity: 0; transform: translateY(30px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
 .reveal-stagger.is-visible > * { opacity: 1; transform: none; }
 .reveal-stagger.is-visible > *:nth-child(2) { transition-delay: .08s; }
 .reveal-stagger.is-visible > *:nth-child(3) { transition-delay: .16s; }
@@ -288,7 +290,7 @@ h1, h2, h3, .display {
 .stats { background: var(--bordo); color: var(--beige); position: relative; overflow: hidden; }
 .stats .container { position: relative; z-index: 2; }
 .stats__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(24px, 4vw, 56px); }
-.stat { text-align: left; border-left: 2px solid rgba(255,236,206,.25); padding-left: clamp(16px, 2vw, 28px); }
+.stat { text-align: left; border-top: 2px solid rgba(255,236,206,.3); padding-top: clamp(16px, 1.6vw, 24px); }
 .stat__num { font-family: var(--display); font-size: clamp(52px, 6.5vw, 96px); line-height: 1; color: var(--white); }
 .stat__num span { color: var(--bronze); font-family: var(--body); font-weight: 700; font-size: .55em; vertical-align: .3em; }
 .stat__label { margin-top: 10px; font-size: 15px; color: rgba(255,236,206,.8); max-width: 22ch; }
@@ -737,6 +739,116 @@ h1, h2, h3, .display {
   .career-preview { min-height: 420px; }
   .ai-chat { right: 16px; bottom: 92px; }
   .ai-fab { right: 16px; bottom: 16px; width: 58px; height: 58px; }
+}
+
+/* ============================================================
+   V2 — АЛЬТЕРНАТИВНАЯ КОНЦЕПЦИЯ (по референсам CMWP / Konix /
+   НорНикель / Логика Молока). Палитра брендбука сохранена.
+   ============================================================ */
+
+/* ---------- Нумерованный маркер секции (приём CMWP 01–06) ---------- */
+.sec-index {
+  display: flex; align-items: baseline; gap: 16px;
+  margin-bottom: 18px;
+}
+.sec-index__num {
+  font-family: var(--display); font-size: clamp(28px, 4vw, 46px);
+  line-height: 1; color: var(--red); letter-spacing: .02em;
+  font-variant-numeric: tabular-nums;
+}
+.sec-index__num::before { content: '0'; opacity: .35; }
+.sec-index__line { flex: 1; height: 1px; background: rgba(76,6,26,.16); align-self: center; }
+.sec-index__label {
+  font-family: var(--body); font-weight: 700; font-size: 12px;
+  letter-spacing: .2em; text-transform: uppercase; color: var(--bronze-deep);
+  white-space: nowrap;
+}
+.geo .sec-index__line, .stats .sec-index__line { background: rgba(255,236,206,.22); }
+.geo .sec-index__label, .stats .sec-index__label { color: var(--bronze); }
+
+/* ---------- Характеристики продукта (Konix / Gletcher / Мосбрю) ---------- */
+.product-card__specs {
+  margin-top: 16px; padding-top: 16px;
+  border-top: 1px solid rgba(76,6,26,.12);
+  display: grid; gap: 10px; text-align: left;
+}
+.spec { display: grid; grid-template-columns: 46px 1fr auto; align-items: center; gap: 10px; }
+.spec__k {
+  font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--bronze-deep);
+}
+.spec__bar { height: 6px; border-radius: 999px; background: rgba(76,6,26,.1); overflow: hidden; }
+.spec__bar > i { display: block; height: 100%; border-radius: 999px; background: var(--red); }
+.spec__v { font-size: 12.5px; font-weight: 700; color: var(--bordo); font-variant-numeric: tabular-nums; }
+.product-card--fresh .spec__bar { background: rgba(0,67,70,.14); }
+.product-card--fresh .spec__bar > i { background: var(--sea); }
+.product-card--fresh .spec__v { color: var(--sea); }
+.product-card--fresh .product-card__specs { border-top-color: rgba(0,67,70,.18); }
+
+/* ---------- Пресс-центр: отчёты и дайджесты (НорНикель / Логика Молока) ---------- */
+.press { background: var(--beige); }
+.press-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2vw, 26px); }
+.press-card {
+  display: flex; flex-direction: column;
+  background: var(--white); border-radius: var(--radius-sm);
+  padding: 26px 24px; text-decoration: none;
+  border: 1px solid rgba(76,6,26,.1);
+  transition: transform .35s var(--ease), box-shadow .35s, border-color .35s;
+}
+.press-card:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(76,6,26,.14); border-color: rgba(171,39,53,.4); }
+.press-card__type {
+  display: inline-flex; align-items: center; gap: 8px; align-self: flex-start;
+  font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--red); padding: 6px 12px; border-radius: 999px; background: rgba(171,39,53,.08);
+}
+.press-card__type--report { color: var(--sea); background: rgba(0,67,70,.09); }
+.press-card__date { margin-top: 20px; font-size: 13px; letter-spacing: .06em; color: var(--bronze-deep); }
+.press-card__title { font-family: var(--display); font-size: clamp(20px, 2vw, 26px); color: var(--bordo); letter-spacing: .02em; text-transform: uppercase; margin-top: 8px; line-height: 1.08; }
+.press-card__meta { margin-top: auto; padding-top: 22px; display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; color: var(--red); }
+.press-card__meta svg { transition: transform .3s var(--ease); }
+.press-card:hover .press-card__meta svg { transform: translateX(4px); }
+.press-card__type--report ~ .press-card__meta { color: var(--sea); }
+
+/* ---------- Расширенная подписка в футере (Konix) ---------- */
+.subscribe-rich { display: grid; gap: 10px; margin-top: 16px; }
+.subscribe-rich input {
+  width: 100%; background: rgba(255,236,206,.06); border: 1.5px solid rgba(255,236,206,.28);
+  border-radius: 12px; padding: 13px 16px; color: var(--beige); font-size: 15px;
+  transition: border-color .25s, background .25s;
+}
+.subscribe-rich input::placeholder { color: rgba(255,236,206,.5); }
+.subscribe-rich input:focus { outline: none; border-color: var(--bronze); background: rgba(255,236,206,.1); }
+.subscribe-rich .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.subscribe-rich button {
+  background: var(--red); color: var(--white); border-radius: 12px; padding: 13px 20px;
+  font-family: var(--display); font-size: 18px; letter-spacing: .06em; text-transform: uppercase;
+  transition: background .25s, transform .2s var(--ease);
+}
+.subscribe-rich button:hover { background: #8f1f2c; transform: translateY(-2px); }
+.subscribe-rich .consent { font-size: 11.5px; color: rgba(255,236,206,.55); line-height: 1.5; }
+.subscribe-rich .consent a { color: var(--bronze); text-decoration: underline; }
+
+/* ---------- Ответственное потребление (RMCC) ---------- */
+.responsible {
+  display: flex; align-items: center; gap: 22px; flex-wrap: wrap;
+  background: var(--bordo); color: var(--beige); border-radius: var(--radius);
+  padding: clamp(24px, 3vw, 38px) clamp(24px, 4vw, 48px);
+}
+.responsible__badge {
+  flex: 0 0 auto; width: 76px; height: 76px; border-radius: 50%;
+  border: 2px solid var(--bronze); display: grid; place-items: center;
+  font-family: var(--display); font-size: 30px; color: var(--bronze); letter-spacing: .02em;
+}
+.responsible p { flex: 1; min-width: 260px; font-size: 15.5px; color: rgba(255,236,206,.85); line-height: 1.6; }
+.responsible h3 { color: var(--beige); font-size: clamp(20px, 2.2vw, 28px); margin-bottom: 6px; }
+
+/* ---------- V2 responsive ---------- */
+@media (max-width: 1023px) {
+  .press-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 767px) {
+  .press-grid { grid-template-columns: 1fr; }
+  .responsible { flex-direction: column; align-items: flex-start; text-align: left; }
 }
 
 /* ---------- Reduced motion ---------- */

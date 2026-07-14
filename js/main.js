@@ -10,6 +10,10 @@
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // Помечаем документ как JS-активный: скрытые reveal-состояния применяются
+  // только при наличии .js — контент не «пропадает» без JS и в headless.
+  document.documentElement.classList.add('js');
+
   /* ---------------- Age Gate (18+) ---------------- */
   const gate = $('#age-gate');
   if (gate) {
@@ -149,10 +153,18 @@
   }
 
   /* ---------------- Reveal при скролле ---------------- */
+  const revealEls = $$('.reveal, .reveal-stagger');
   const io = new IntersectionObserver(entries => {
     entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); } });
-  }, { threshold: 0.14 });
-  $$('.reveal, .reveal-stagger').forEach(el => io.observe(el));
+  }, { threshold: 0.14, rootMargin: '0px 0px -6% 0px' });
+  revealEls.forEach(el => io.observe(el));
+  // Подстраховка: всё, что уже в зоне видимости на момент загрузки, показываем
+  // без ожидания скролла (важно для headless-рендера, печати, восстановления позиции).
+  const revealInView = () => revealEls.forEach(el => {
+    if (el.classList.contains('is-visible')) return;
+    if (el.getBoundingClientRect().top < window.innerHeight * 0.94) el.classList.add('is-visible');
+  });
+  window.addEventListener('load', () => setTimeout(revealInView, 300));
 
   /* ---------------- Счётчики цифр ---------------- */
   const counterIO = new IntersectionObserver(entries => {

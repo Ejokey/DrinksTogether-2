@@ -176,10 +176,15 @@
       </div>
       <div>
         <h4 data-i18n="footer.subscribe">Подписка на пресс-релизы</h4>
-        <p style="font-size:14px;">Новости компании — первыми на вашу почту.</p>
-        <form class="subscribe" onsubmit="return false;">
-          <input type="email" placeholder="E-mail" aria-label="Электронная почта">
-          <button type="submit">ОК</button>
+        <p style="font-size:14px;">Новости, отчёты и дайджесты компании — первыми на вашу почту.</p>
+        <form class="subscribe-rich" onsubmit="return false;">
+          <input type="email" placeholder="E-mail" aria-label="Электронная почта" required>
+          <div class="row2">
+            <input type="text" placeholder="Имя" aria-label="Имя">
+            <input type="text" placeholder="Город" aria-label="Город">
+          </div>
+          <button type="submit">Подписаться</button>
+          <p class="consent">Нажимая «Подписаться», вы соглашаетесь с <a href="#">политикой обработки персональных данных</a>.</p>
         </form>
       </div>
     </div>
